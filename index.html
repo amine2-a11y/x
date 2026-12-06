@@ -1,0 +1,225 @@
+<!doctype html>
+<html class="landing" lang="en" manifest="cache.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jailbreak Amine PS4</title>
+    <style>
+      :root {
+        --bg: #080d18;
+        --panel: #101a2b;
+        --sunk: #0b1424;
+        --line: #203653;
+        --fg: #dce8f7;
+        --bright: #f4f8ff;
+        --dim: #91a8c4;
+        --faint: #607895;
+        --ok: #35e0c1;
+        --accent: #54bfff;
+        --sans: "Segoe UI", system-ui, sans-serif;
+        --mono: Consolas, "DejaVu Sans Mono", monospace;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        height: 100%;
+        background: var(--bg);
+        color: var(--fg);
+        font: 15px/1.5 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ---- brand bar ---- */
+      #brand {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        padding: 10px 0;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+        text-align: center;
+        z-index: 10;
+      }
+      #brand b {
+        color: var(--bright);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: lowercase;
+      }
+
+      #brand b span { color: var(--ok); }\n\n      /* ---- card ---- */
+      .shell {
+        width: 90%;
+        max-width: 380px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+      .meme {
+        width: 100%;
+        max-width: 240px;
+        border-radius: 12px;
+        opacity: 0.85;
+      }
+      .panel {
+        width: 100%;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 22px 20px 18px;
+      }
+
+      /* ---- firmware label ---- */
+      .lede {
+        text-align: center;
+        color: var(--dim);
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        margin-bottom: 18px;
+      }
+      .lede strong {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      /* ---- payload picker ---- */
+      .pick {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .opt {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: var(--sunk);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+        font-size: 14px;
+        color: var(--fg);
+      }
+      .opt:hover {
+        border-color: var(--dim);
+      }
+      .opt:has(input:checked) {
+        border-color: var(--ok);
+        background: rgba(127, 208, 160, 0.06);
+      }
+      .opt input[type="radio"],
+      .opt input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 16px; height: 16px;
+        border: 2px solid var(--dim);
+        border-radius: 50%;
+        position: relative;
+        flex-shrink: 0;
+        transition: border-color 0.15s;
+      }
+      .opt input[type="checkbox"] { border-radius: 4px; }
+      .opt input:checked {
+        border-color: var(--ok);
+      }
+      .opt input:checked::after {
+        content: "";
+        position: absolute;
+        top: 2px; left: 2px;
+        width: 8px; height: 8px;
+        background: var(--ok);
+        border-radius: 50%;
+      }
+      .opt input[type="checkbox"]:checked::after {
+        border-radius: 2px;
+      }
+
+      /* ---- autostart row ---- */
+      .opt-auto {
+        background: transparent;
+        border-color: transparent;
+        padding: 4px 14px;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .opt-auto:hover { border-color: transparent; }
+
+      /* ---- button ---- */
+      .btn {
+        width: 100%;
+        margin-top: 4px;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: var(--ok);
+        color: var(--bg);
+        font: 600 15px/1 var(--sans);
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        transition: opacity 0.15s;
+      }
+      .btn:hover { opacity: 0.88; }
+      .btn:active { opacity: 0.75; }
+
+      /* ---- counters ---- */
+      .count {
+        text-align: center;
+        margin-top: 6px;
+        font: 11px/1.4 var(--mono);
+        color: var(--faint);
+      }
+
+      /* ---- footer ---- */
+      .byline {
+        position: fixed;
+        bottom: 10px;
+        left: 0; right: 0;
+        text-align: center;
+        color: var(--faint);
+        font: 11px/1 var(--mono);
+        letter-spacing: 0.06em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="brand"><b>JAILBREAK AMINE <span>PS4</span></b></div>
+
+    <div class="shell">
+      
+
+      <main class="panel">
+        <p class="lede">PS4 PROJECT RANGE <strong>9.00 &ndash; 14.04</strong></p>
+
+        <form class="pick" id="pick">
+          <label class="opt">
+            <input type="radio" name="payload" value="hen" />
+            <span>ps4-hen</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="payload" value="goldhen" checked />
+            <span>GoldHEN</span>
+          </label>
+
+          <label class="opt opt-auto">
+            <input type="checkbox" id="auto" checked />
+            <span>autostart</span>
+          </label>
+
+          <button class="btn" type="submit">start</button>
+          <p class="count" id="count"></p>
+          <p class="count" id="cache" aria-live="polite"></p>
+        </form>
+      </main>
+    </div>
+
+    <p class="byline">JAILBREAK AMINE PS4</p>
+    <script src="launch.js"></script>
+  </body>
+</html>

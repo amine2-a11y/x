@@ -1,0 +1,19 @@
+JAILBREAK AMINE PS4 — UI-only rebuild
+======================================
+
+This package is a visual/UI update of the supplied Afterglow project.
+- PS4 branding only; no PS5 option or PS5-specific code was added.
+- Unified navy/neon-cyan theme on the landing and run pages.
+- Existing payload selection, autostart, cache handling, and exploit source files were left unchanged.
+- The visible "9.00–14.04" wording describes the requested project range only. It does NOT mean every firmware in that range is implemented or verified.
+
+IMPORTANT FIRMWARE STATUS
+------------------------
+The supplied jb.js contains a hard-coded supported-firmware allowlist:
+12.00, 12.02, 12.50, 12.52, 13.00, 13.02, 13.04, 13.50, 13.52,
+14.00, 14.02, 14.04.
+The supplied ps4_offsets.js does not contain a 9.00 offset entry. This UI-only build intentionally does not invent kernel offsets, patchsets, or payload compatibility for 9.00–11.50 or other missing versions. Those require verified source data and hardware testing.
+
+The separate wobkot-main archive was not merged into this project because it is a separate codebase, not a confirmed drop-in firmware table or UI dependency.
+
+Original licenses and binary assets are retained.
